@@ -19,8 +19,9 @@ const ADMIN_PER_PAGE = 8;
 let adminImageBuffer = []; 
 let editImageBuffer = []; 
 
-// Force localhost:3000 to ensure connection works during development
-const API_BASE = 'http://localhost:3000';
+const API_BASE = window.location.hostname === 'localhost' 
+  ? 'http://localhost:3000' 
+  : window.location.origin;
 
 // === DOMContentLoaded ===
 document.addEventListener('DOMContentLoaded', () => {
