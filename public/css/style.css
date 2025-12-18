@@ -1,0 +1,1310 @@
+/* === BASIC RESET & SETUP === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* This is the smooth scroll! */
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+main {
+  /* No more max-width here, sections will handle it */
+}
+
+img {
+  max-width: 100%;
+}
+
+/* === HEADER & NAVIGATION === */
+.site-header {
+  padding: 1rem 2rem;
+  /* STICKY HEADER STYLES */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: transparent; /* Starts transparent */
+}
+
+.site-header.scrolled {
+  background-color: #ffffff; /* Becomes white on scroll */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO STYLES (from before) */
+nav .logo {
+  color: #333;
+  text-decoration: none;
+  line-height: 1.2;
+  text-align: center;
+  flex-shrink: 0; /* Prevents logo from shrinking */
+}
+.logo .logo-top,
+.logo .logo-bottom {
+  display: block;
+  text-transform: uppercase;
+}
+.logo .logo-top {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 6.5px;
+}
+.logo .logo-bottom {
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+/* Wrapper for Nav Links & Search */
+.nav-links-container {
+  display: flex;
+  align-items: center;
+ /* justify-content: center;  Center the content (links + search) */
+  flex-grow: 1; /* Allow this container to take available space */
+}
+
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 auto;
+}
+nav a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+/* === BUTTONS === */
+.btn-primary {
+  display: inline-block;
+  background-color: #007bff;
+  color: #fff;
+  padding: 12px 24px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+.btn-secondary {
+  display: inline-block;
+  background-color: #6c757d;
+  color: #fff;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* === PAGE SECTION STYLES === */
+.page-section {
+  padding: 60px 20px; /* Spacing for each section */
+}
+
+/* Alternate section colors for a premium feel */
+.page-section:nth-child(even) {
+  background-color: #ffffff;
+}
+.page-section:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+/* Special case for the hero section (no padding) */
+#home.page-section {
+  padding: 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.content-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* === HERO (HOMEPAGE) === 
+.hero {
+  background-color: #333;
+  color: #fff;
+  padding: 6rem 2rem;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+}*/
+
+/* === HERO SLIDER SECTION === */
+.hero-section {
+  position: relative;
+  height: 600px; /* Fixed height for a consistent look */
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #333; /* Fallback color */
+}
+
+/* The Container for images */
+.hero-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Individual Slides */
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 2s ease-in-out; /* The Slow Fade Effect */
+  transform: scale(1.05); /* Slight zoom effect for premium feel */
+}
+
+/* The Active Slide (Visible) */
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1); /* Zoom out slowly while fading in */
+  transition: opacity 2s ease-in-out, transform 6s ease; 
+}
+
+/* Dark Overlay so white text pops */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* 50% Black */
+  z-index: 1;
+}
+
+/* Text Content */
+.hero-content {
+  position: relative;
+  z-index: 2; /* On top of everything */
+  text-align: center;
+  color: #fff;
+  padding: 0 20px;
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+}
+
+/* Mobile responsiveness for Hero */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 450px;
+  }
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+}
+
+/* === PRODUCT GRID === */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.product-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+}
+.product-card .card-content {
+  padding: 1.5rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.product-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.product-card p {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+.product-card .price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 1rem;
+}
+.product-card .btn-secondary {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* 1. Force the image container to be a fixed size */
+.card-image-container {
+    width: 100%;
+    height: 250px; /* Adjust this number to make images taller/shorter */
+    background-color: #fff; /* White background for images that don't fill the box */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px; /* Adds a little breathing room for the product */
+}
+
+/* 2. Control how the image fits inside that container */
+.card-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* OPTION A: Shows whole image (best for electronics) */
+    /* object-fit: cover;   OPTION B: Crops image to fill box (cleaner look) */
+    transition: transform 0.3s ease;
+}
+
+/* 3. Ensure the "View Details" button is always at the bottom */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Forces card to take full height of the grid row */
+}
+
+.product-card .card-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Takes up all remaining space */
+    padding: 1.5rem;
+}
+
+.product-card p {
+    flex-grow: 1; /* Pushes the button to the bottom */
+}
+
+/* OUT OF STOCK STYLES */
+.product-card.out-of-stock {
+  background-color: #f8f8f8;
+  opacity: 0.7;
+}
+.product-card .out-of-stock-price {
+  text-decoration: line-through;
+  color: #999;
+}
+.product-card .out-of-stock-notice {
+  margin-top: auto;
+  padding: 10px;
+  background-color: #555;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+/* === ADMIN FORM === */
+.admin-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.form-group {
+  margin-bottom: 1.5rem;
+}
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+}
+.form-message {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+/* === FOOTER === */
+.site-footer {
+  background-color: #333;
+  color: #aaa;
+  padding: 40px 20px 20px;
+  font-size: 0.9rem;
+}
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.footer-column {
+  padding: 10px;
+}
+.footer-column h4 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+.footer-column p {
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+.footer-column ul li a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-column ul li a:hover {
+  color: #fff;
+}
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #444;
+  font-size: 0.8rem;
+}
+
+/* === SEARCH BAR STYLES === */
+nav .search-container {
+  margin-left: 0;
+  position: relative;
+}
+
+nav #search-bar {
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 250px; /* Adjust width as needed */
+  transition: width 0.3s ease;
+}
+
+nav #search-bar:focus {
+  outline: none;
+  border-color: #007bff;
+  width: 300px; /* Make it slightly larger on focus */
+}
+
+/* === SEARCH SUGGESTION STYLES === */
+#search-suggestions {
+  display: none; /* Hidden by default */
+  position: absolute;
+  top: 100%; /* Positions it right below the search bar */
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 200;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  display: block;
+  padding: 12px 15px;
+  color: #333;
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid #f4f4f4;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background-color: #f9f9f9;
+}
+
+/* === PRODUCT HIGHLIGHT STYLE === */
+/* This highlights the product card when you jump to it */
+.product-card:target {
+  box-shadow: 0 0 0 3px #007bff, 0 4px 15px rgba(0,123,255,0.3);
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
+
+/* === CATEGORY FILTER STYLES === */
+#category-filters {
+  text-align: center;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filter-btn {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #555;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: #f0f0f0;
+  border-color: #aaa;
+}
+
+/* This is the style for the SELECTED button */
+.filter-btn.active {
+  background-color: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* === WHATSAPP BUBBLE STYLES === */
+.whatsapp-bubble {
+  position: fixed; /* Keeps it in place while scrolling */
+  bottom: 25px;
+  right: 25px;
+  
+  /* Define the size of the button */
+  width: 50px;
+  height: 50px;
+  
+  /* Centering */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* z-index keeps it on top of everything */
+  z-index: 9999; 
+  
+  /* Animation for hover */
+  transition: transform 0.3s ease;
+}
+
+/* Make the image fill the bubble perfectly */
+.whatsapp-bubble img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ensures the logo isn't squished */
+  
+  /* Optional: Adds a shadow directly to the shape of the logo */
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+/* Simple hover effect (Grow slightly) */
+.whatsapp-bubble:hover {
+  transform: scale(1.1);
+}
+
+/* === NEW FOOTER STYLES === */
+
+/* Social Media Links in Footer */
+.social-links {
+  display: flex;
+  flex-direction: column; /* Stacks them nicely */
+  gap: 8px; /* Space between links */
+  margin-bottom: 20px;
+}
+
+.social-links a {
+  color: #aaa;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.social-links a:hover {
+  color: #fff;
+}
+
+/* Newsletter Form in Footer */
+.newsletter-title {
+  margin-top: 10px; /* Space above "Our Newsletter" */
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column; /* Stack input and button on small screens */
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.newsletter-form input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #555;
+  background-color: #444;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+  color: #999;
+}
+
+.newsletter-form button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.newsletter-form button:hover {
+  background-color: #0056b3;
+}
+
+/* On wider screens, put button beside input */
+@media (min-width: 1200px) {
+  .newsletter-form {
+    flex-direction: row; /* Side-by-side */
+  }
+  .newsletter-form input[type="email"] {
+    flex-grow: 1; /* Input takes up available space */
+  }
+}
+
+/* === MODAL STYLES === */
+
+.modal-overlay {
+  /* The full-screen dark background */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 2000; /* Sits on top of everything */
+  
+  /* Centering the content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Fade-in effect */
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  /* The white pop-up box */
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  
+  /* Sizing */
+  width: 90%;
+  max-width: 600px; /* Max width on desktops */
+  max-height: 80vh; /* Max height */
+  overflow-y: auto; /* Adds scrollbar if content is too tall */
+  
+  /* Pop-in effect */
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+/* Hiding the modal */
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none; /* Can't be clicked when hidden */
+}
+.modal-overlay.hidden .modal-content {
+  transform: scale(0.9); /* Shrink effect when hiding */
+}
+
+/* Close Button (X) */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #aaa;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-close:hover {
+  color: #333;
+}
+
+/* Modal-specific content styles */
+.modal-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #007bff;
+  margin: 10px 0;
+}
+
+.modal-stock {
+  font-weight: bold;
+  margin: 15px 0;
+}
+.modal-stock.in-stock {
+  color: green;
+}
+.modal-stock.out-of-stock {
+  color: red;
+}
+
+#modal-image-container {
+  width: 100%;
+  max-height: 300px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+#modal-image-container img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* === IMAGE CAROUSEL STYLES (Inside Modal) === */
+.image-carousel {
+  position: relative;
+  width: 100%;
+  max-height: 350px; /* Limit height of the carousel */
+  overflow: hidden;
+  margin: 15px 0;
+  background-color: #f0f0f0; /* Light background for images */
+  border-radius: 5px;
+}
+
+.carousel-images {
+  display: flex; /* Arranges images side-by-side */
+  width: 100%;
+  height: 350px; /* Fixed height for all images */
+  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
+}
+
+.carousel-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ensures entire image is visible, no cropping */
+  flex-shrink: 0; /* Prevents images from shrinking */
+}
+
+/* Carousel Arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  z-index: 10;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-arrow:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.carousel-arrow.prev {
+  left: 10px;
+}
+
+.carousel-arrow.next {
+  right: 10px;
+}
+
+/* Carousel Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: 1px solid rgba(0,0,0,0.2); /* Slight border for visibility */
+}
+
+.dot.active {
+  background-color: #007bff; /* Active dot color */
+  transform: scale(1.2);
+}
+
+/* Hide arrows/dots if only one image */
+.carousel-arrow.hidden,
+.carousel-dots.hidden {
+  display: none;
+}
+
+/* === LOGIN PAGE STYLES === */
+.login-page {
+  padding: 4rem 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-page .admin-form {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* === ADMIN DASHBOARD STYLES === */
+.admin-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.admin-section {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.admin-dashboard h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.admin-dashboard h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+/* Logout Button */
+#logout-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+/* Admin Product List */
+.admin-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.admin-product-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.admin-product-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.admin-product-item h4 {
+  font-size: 1.1rem;
+  flex-grow: 1; /* Takes up available space */
+}
+.admin-product-item .btn-delete {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* === SERVICES SECTION STYLES === */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+}
+
+.service-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.service-card img {
+  width: 100%;
+  height: 180px; /* Fixed height for images */
+  object-fit: cover; /* Prevents stretching */
+  border-radius: 5px;
+  margin-bottom: 1rem;
+  background-color: #f0f0f0; /* Placeholder color */
+}
+
+.service-card h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+
+/* ===============================================
+=== NEW: MOBILE RESPONSIVE STYLES (THE FIX) ===
+===============================================
+*/
+
+/* This is the breakpoint. Below 900px, these styles apply. */
+@media (max-width: 900px) {
+
+  /* 1. Style the main navigation */
+  nav {
+    flex-wrap: wrap; 
+  }
+  
+  /* 2. Show the Hamburger Button */
+  .nav-toggle {
+    display: block; /* Show the button */
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    order: 3; /* Puts it on the right */
+  }
+
+  /* 3. The main container for links & search */
+  .nav-links-container {
+    display: none; /* Hide it by default */
+    width: 100%;
+    order: 4; /* Puts it below the logo/button */
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 1rem;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-top: 1px solid #f0f0f0;
+    margin-top: 1rem;
+    border-radius: 5px;
+  }
+  
+  /* 4. The "open" class (toggled by JavaScript) */
+  .nav-links-container.open {
+    display: flex; /* Show it */
+  }
+
+  /* 5. Style the link list for mobile */
+  nav ul {
+    flex-direction: column; /* Stack links vertically */
+    width: 100%;
+    gap: 0; /* Remove horizontal gap */
+    justify-content: flex-start; /* Align to start */
+  }
+  
+  nav ul li {
+    width: 100%;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  /* 6. Style the search bar for mobile */
+  nav .search-container {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    margin-left: 0; /* Remove desktop margin */
+    justify-content: center; /* Center on mobile */
+  }
+  
+  nav #search-bar {
+    width: 100%;
+  }
+  nav #search-bar:focus {
+    width: 100%; /* Stop it from growing */
+  }
+  
+  #search-suggestions {
+    width: calc(100% - 3rem); /* Match the padded container */
+    left: 1.5rem;
+  }
+  
+  /* 7. Stack other columns on mobile */
+  .service-grid,
+  .product-grid,
+  .footer-container {
+    /* Stack with one column */
+    grid-template-columns: 1fr;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem; /* Make hero text smaller */
+  }
+  
+  .section-title {
+    font-size: 2rem; /* Make section titles smaller */
+  }
+  
+  /* Fix modal on mobile */
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+  
+  .modal-close {
+    right: 10px;
+  }
+}
+
+/* On desktop (above 900px), hide the hamburger button */
+.nav-toggle {
+  display: none;
+}
+
+/* --- HAMBURGER FIX --- */
+.nav-toggle {
+  display: none; /* hidden by default for large screens */
+}
+
+/* show and style hamburger when under 900px */
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: block;
+    font-size: 28px;
+    color: #000; /* make sure it's visible against your header */
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 1000;
+  }
+
+  /* if your header background is dark or transparent */
+  .site-header:not(.scrolled) .nav-toggle {
+    color: #fff;
+  }
+
+  /* hide links initially */
+  .nav-links-container {
+    display: none;
+    flex-direction: column;
+    background-color: #fff;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 1rem 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  /* show links when open */
+  .nav-links-container.open {
+    display: flex;
+  }
+}
+
+/* === "LOAD MORE" BUTTON STYLES === */
+#load-more-btn {
+  display: block; /* Allows margin: auto to work */
+  margin: 2rem auto 0; /* Centers it */
+}
+
+/* Helper class to hide/show the button */
+.hidden {
+  display: none;
+}
+
+/* === ADMIN EDIT BUTTON === */
+.btn-edit {
+  background-color: #ffc107; /* Yellow/Orange for Edit */
+  color: #333;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 10px; /* Space between Edit and Delete */
+}
+
+.btn-edit:hover {
+  background-color: #e0a800;
+}
+
+/* Admin UI additions */
+.admin-header nav { display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto; padding:0; }
+.admin-actions { display:flex; gap:10px; align-items:center; }
+.admin-grid { display:grid; grid-template-columns: 420px 1fr; gap:20px; max-width:1200px; margin:20px auto; padding:0 20px; }
+@media (max-width:900px) { .admin-grid { grid-template-columns: 1fr; } }
+
+.dropzone { border:2px dashed #ddd; padding:18px; text-align:center; border-radius:8px; cursor:pointer; margin-bottom:10px; background:#fafafa; }
+.dropzone.dragover { border-color:#007bff; background:#f0f8ff; }
+.dropzone-browse { color:#007bff; cursor:pointer; font-weight:600; }
+.image-previews { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+.preview-thumb { width:86px; height:86px; border:1px solid #eee; border-radius:6px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center; background:#fff; }
+.preview-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.preview-thumb .remove-thumb { position:absolute; top:2px; right:2px; background:rgba(0,0,0,0.6); color:white; border:none; border-radius:50%; width:20px; height:20px; cursor:pointer; }
+
+.admin-product-list { display:flex; flex-direction:column; gap:12px; }
+.admin-product-item { display:flex; gap:12px; align-items:flex-start; padding:10px; border-radius:8px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.03); }
+.admin-product-item img { width:86px; height:86px; object-fit:cover; border-radius:6px; }
+.admin-product-meta { flex:1; }
+.admin-product-meta h4 { margin:0 0 6px 0; font-size:1.05rem; }
+.admin-product-meta .meta-row { display:flex; justify-content:space-between; gap:12px; color:#444; font-size:0.9rem; }
+.admin-product-actions { margin-top:8px; display:flex; gap:8px; }
+.admin-product-actions button { padding:6px 10px; border-radius:6px; cursor:pointer; }
+
+.pagination { display:flex; gap:8px; align-items:center; justify-content:center; margin-top:12px; }
+.form-row { margin-bottom:12px; display:flex; flex-direction:column; gap:6px; }
+.form-row.horizontal { display:flex; gap:12px; }
+.form-actions { display:flex; gap:10px; align-items:center; }
+.muted { color:#666; font-size:0.9rem; }
+
+
+/* === NEW FEATURES SUPPORT (ADD THIS TO BOTTOM) === */
+
+/* 1. SALE PRICE DISPLAY */
+/* Strikethrough for old price */
+.out-of-stock-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 8px;
+    font-size: 0.9em;
+}
+
+/* Red bold text for new sale price */
+.sale-price-active {
+    color: #dc3545; /* Bootstrap Red */
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* 2. ADMIN EDIT MODAL FIXES */
+/* Ensure the Edit Modal scrolls if content is tall */
+#edit-product-modal .modal-content {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Make sure the inputs in the horizontal row fit nicely */
+.form-row.horizontal > div {
+    flex: 1; /* Both inputs take equal width */
+}
+
+/* 3. WHATSAPP FLOAT Z-INDEX FIX */
+/* Ensure WhatsApp bubble is always on top of everything else */
+.whatsapp-bubble {
+    z-index: 9999; 
+}
+
+/* 4. MODAL IMAGE FIT */
+/* Ensures images in the carousel don't get stretched */
+.carousel-images img {
+    object-fit: contain; /* Shows full image with padding if needed */
+    background-color: #f8f8f8; /* Light grey background for non-square images */
+}
+
+/* === CART STYLES (Add to bottom of style.css) === */
+
+/* Cart Icon in Header */
+.cart-icon-container {
+  position: relative;
+  cursor: pointer;
+  margin-left: 20px;
+  color: #333;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+.cart-icon-container:hover {
+  color: #007bff;
+}
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #dc3545;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Cart Modal Specifics */
+.cart-modal-content {
+  max-width: 500px; /* Narrower than product modal */
+}
+
+/* Cart Items List */
+#cart-items-container {
+  max-height: 300px;
+  overflow-y: auto;
+  margin: 15px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f9f9f9;
+}
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.cart-item-info {
+  flex-grow: 1;
+}
+.cart-item-info h4 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+.cart-item-info p {
+  font-size: 0.85rem;
+  color: #666;
+}
+.cart-item-actions button {
+  background: #f0f0f0;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-left: 2px;
+}
+.cart-item-actions .remove-btn {
+  background: #fee;
+  color: #d00;
+  margin-left: 8px;
+}
+
+/* Cart Summary */
+.cart-summary {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+}
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+.whatsapp-checkout-btn {
+  width: 100%;
+  background-color: #25D366; /* WhatsApp Green */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.whatsapp-checkout-btn:hover {
+  background-color: #1ebc57;
+}

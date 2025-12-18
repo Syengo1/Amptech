@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | AmpTech Power Solutions</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header admin-header">
+    <nav>
+      <a href="/" class="logo">
+        <span class="logo-top">AMPTECH</span>
+        <span class="logo-bottom">POWER SOLUTIONS</span>
+      </a>
+
+      <div class="admin-actions">
+        <a class="btn-secondary" href="/" target="_blank">View Site</a>
+        <button id="logout-btn" class="btn-secondary">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin-dashboard">
+    <div class="admin-grid">
+      <section class="admin-panel admin-section" aria-labelledby="add-product-title">
+        <h2 id="add-product-title">Add New Product</h2>
+
+        <form id="add-product-form" class="admin-form" autocomplete="off">
+          <div class="form-row">
+            <label for="product-name">Name</label>
+            <input id="product-name" type="text" required />
+          </div>
+
+          <div class="form-row horizontal">
+            <div>
+              <label for="product-price">Price (KSh)</label>
+              <input id="product-price" type="number" step="0.01" required />
+            </div>
+            <div>
+              <label for="product-sale-price">Sale Price (Optional)</label>
+              <input id="product-sale-price" type="number" step="0.01" placeholder="0" />
+            </div>
+          </div>
+          
+          <div class="form-row horizontal">
+             <div>
+              <label for="product-stock">Stock</label>
+              <input id="product-stock" type="number" value="10" required />
+            </div>
+             <div>
+              <label for="product-category">Category</label>
+              <input id="product-category" type="text" placeholder="Lighting, Solar, Wiring" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="product-description">Description</label>
+            <textarea id="product-description" rows="4"></textarea>
+          </div>
+
+          <div class="form-row">
+            <label>Images</label>
+            <div id="dropzone" class="dropzone">
+                Drag & drop images here or 
+                <label class="dropzone-browse">browse
+                    <input id="file-input" type="file" accept="image/*" multiple hidden>
+                </label>
+            </div>
+            <div id="image-previews" class="image-previews"></div>
+            <small class="muted">Images will be uploaded directly to the database.</small>
+          </div>
+
+          <div class="form-row form-actions">
+            <button type="submit" class="btn-primary">Add Product</button>
+            <button type="button" id="clear-images" class="btn-secondary">Clear Images</button>
+          </div>
+
+          <p id="form-message" class="form-message"></p>
+        </form>
+      </section>
+
+      <section class="admin-section admin-products" aria-labelledby="manage-products-title">
+        <h2 id="manage-products-title">Manage Products</h2>
+
+        <div id="admin-product-list" class="admin-product-list" aria-live="polite"></div>
+
+        <div class="pagination" id="admin-pagination">
+          <button id="prev-page" class="btn-secondary">Prev</button>
+          <span id="page-info">Page 1</span>
+          <button id="next-page" class="btn-secondary">Next</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="edit-product-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="edit-modal-close" class="modal-close" aria-label="Close">&times;</button>
+      <h2>Edit Product</h2>
+      <form id="edit-product-form" class="admin-form">
+        <input type="hidden" id="edit-product-id" />
+
+        <div class="form-row">
+          <label for="edit-product-name">Name</label>
+          <input id="edit-product-name" type="text" required />
+        </div>
+
+        <div class="form-row horizontal">
+          <div>
+            <label for="edit-product-price">Price (KSh)</label>
+            <input id="edit-product-price" type="number" step="0.01" required />
+          </div>
+          <div>
+            <label for="edit-product-sale-price">Sale Price (KSh)</label>
+            <input id="edit-product-sale-price" type="number" step="0.01" placeholder="0" />
+          </div>
+        </div>
+        
+        <div class="form-row horizontal">
+            <div>
+              <label for="edit-product-stock">Stock</label>
+              <input id="edit-product-stock" type="number" required />
+            </div>
+            <div>
+              <label for="edit-product-category">Category</label>
+              <input id="edit-product-category" type="text" required />
+            </div>
+        </div>
+
+        <div class="form-row">
+          <label for="edit-product-description">Description</label>
+          <textarea id="edit-product-description" rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label>Images</label>
+          <div id="edit-dropzone" class="dropzone">
+              Drag new images here or 
+              <label class="dropzone-browse">browse
+                  <input id="edit-file-input" type="file" accept="image/*" multiple hidden>
+              </label>
+          </div>
+          <div id="edit-image-previews" class="image-previews"></div>
+        </div>
+
+        <div class="form-row form-actions">
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

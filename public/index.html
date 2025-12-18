@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AmpTech Power Solutions - Your one-stop shop for electronics, solar systems, security cameras, and professional electrical services in Kenya.">
+  <title>AmpTech Power Solutions</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Font Awesome for Icons (Cart, Trash, etc.) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="#home" class="logo">
+        <span class="logo-top">AMPTECH</span>
+        <span class="logo-bottom">POWER SOLUTIONS</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation">
+        &#9776; 
+      </button>
+
+      <div class="nav-links-container" id="nav-links-container">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <input type="text" id="search-bar" placeholder="Search..." autocomplete="off">
+          <div id="search-suggestions"></div>
+        </div>
+
+        <!-- CART ICON -->
+        <div class="cart-icon-container" id="open-cart-btn">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="hero-slider" id="hero-slider">
+        <div class="hero-slide active" style="background-image: url('/images/sammy_site.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('/images/slider2.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('/images/slider3.jpg');"></div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Your One-Stop Electronics Shop</h1>
+        <p>From smart homes to essential components, we've got you covered.</p>
+        <a href="#products" class="btn-primary">Shop All Products</a>
+      </div>
+    </section>
+
+    <section class="page-section" id="products">
+      <h2 class="section-title">Our Products</h2>
+      <div id="category-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="Solar">Solar</button>
+        <button class="filter-btn" data-category="Security">Security</button>
+        <button class="filter-btn" data-category="Lighting">Lighting</button>
+        <button class="filter-btn" data-category="Wiring">Wiring</button>
+      </div>
+      <div id="product-grid" class="product-grid">
+        <p>Loading products...</p>
+      </div>
+      <button id="load-more-btn" class="btn-primary hidden">Load More</button>
+    </section>
+
+    <section class="page-section" id="services">
+      <h2 class="section-title">Our Services</h2>
+      <div class="content-container">
+        <p>We offer a wide range of professional electrical and tech solutions.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <h3>Smart Home Installation</h3>
+          <p>Get your smart lights, speakers, and security systems set up by a professional.</p>
+        </div>
+        <div class="service-card">
+          <h3>Security Camera Setup</h3>
+          <p>We install and configure CCTV and WiFi security cameras for your home or business.</p>
+        </div>
+        <div class="service-card">
+          <h3>Electrical Repair & Wiring</h3>
+          <p>From faulty sockets to new wiring, our certified electricians handle all repairs safely.</p>
+        </div>
+        <div class="service-card">
+          <h3>Solar System Sizing & Setup</h3>
+          <p>Consult with us to design and install the perfect solar power solution for your needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="contact">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="content-container">
+        <p>Have a question or need a quote? Reach out to us!</p>
+        <p>
+          <strong>Phone:</strong> +254 700 123 456<br>
+          <strong>Email:</strong> info@amptech.co.ke<br>
+          <strong>Address:</strong> Nairobi, Kenya
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>AmpTech Power Solutions</h4>
+        <p>Your one-stop shop for electronics and professional electrical services.</p>
+      </div>
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="/admin.html">Admin Panel</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <p>Nairobi, Kenya</p>
+        <p>+254 700 123 456</p>
+      </div>
+      <div class="footer-column">
+        <h4>Connect With Us</h4>
+        <div class="social-links">
+          <a href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">Twitter (X)</a>
+          <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+
+        <h4>Our Newsletter</h4>
+        <p>Get news and special offers delivered to your inbox.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" id="newsletter-email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+          <p id="newsletter-message" class="form-message"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 AmpTech Power Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/254700123456" class="whatsapp-bubble" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <img src="/images/Digital_Glyph_Green.png" alt="Chat">
+  </a>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div id="product-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button id="modal-close-btn" class="modal-close">&times;</button>
+      <h2 id="modal-title">Product Name</h2>
+      <p id="modal-price" class="modal-price">KSh 0.00</p>
+      <div id="modal-image-carousel" class="image-carousel">
+        <div class="carousel-images"></div>
+        <button class="carousel-arrow prev">&#10094;</button>
+        <button class="carousel-arrow next">&#10095;</button>
+        <div class="carousel-dots"></div>
+      </div>
+      <p id="modal-description">Description...</p>
+      <div id="modal-stock" class="modal-stock"></div>
+      <!-- Add to Cart Button inside Modal -->
+      <button id="modal-add-cart-btn" class="btn-primary" style="width:100%; margin-top:10px;">
+        <i class="fas fa-cart-plus"></i> Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART MODAL -->
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-content cart-modal-content">
+      <button id="cart-close-btn" class="modal-close">&times;</button>
+      <h2>Your Shopping Cart</h2>
+      
+      <div id="cart-items-container">
+        <!-- Cart items go here -->
+        <p>Your cart is empty.</p>
+      </div>
+
+      <div class="cart-summary">
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cart-total-price">KSh 0.00</span>
+        </div>
+        <button id="checkout-btn" class="btn-primary whatsapp-checkout-btn">
+          <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+        </button>
+        <button id="clear-cart-btn" class="btn-secondary" style="width:100%; margin-top:10px;">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

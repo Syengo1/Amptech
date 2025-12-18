@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Security (Crucial for Cloudinary & MongoDB keys)
+.env
+.env.local
+
+# Logs
+npm-debug.log*
+logs/
+*.log
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Optional: Ignore local test data
+backend/data/*.json
